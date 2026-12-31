@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "guideTemplates": [
+    {
+      "name": "RYSA - Reels 9x16 (Meta Ads)",
+      "guides": [
+        {
+          "orientationType": 0,
+          "positionType": 1,
+          "position": 14,
+          "color:red": 0.18,
+          "color:green": 0.85,
+          "color:blue": 1,
+          "pinToOpposite": false
+        },
+        {
+          "orientationType": 0,
+          "positionType": 1,
+          "position": 35,
+          "color:red": 0.18,
+          "color:green": 0.85,
+          "color:blue": 1,
+          "pinToOpposite": true
+        },
+        {
+          "orientationType": 1,
+          "positionType": 1,
+          "position": 6,
+          "color:red": 0.18,
+          "color:green": 0.85,
+          "color:blue": 1,
+          "pinToOpposite": false
+        },
+        {
+          "orientationType": 1,
+          "positionType": 1,
+          "position": 6,
+          "color:red": 0.18,
+          "color:green": 0.85,
+          "color:blue": 1,
+          "pinToOpposite": true
+        }
+      ]
+    }
+  ]
+}

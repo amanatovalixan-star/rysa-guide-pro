@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>RYSA GUIDE PRO</title><link rel="stylesheet" href="panel.css"></head>
+<body>
+<div class="header"><div class="logo">RF<span> /</span></div><div><div class="title">RYSA GUIDE PRO</div><div class="muted small">FRAMING · SAFE ZONES</div></div><button id="refresh" title="Refresh active sequence">↻</button></div>
+<div class="sequence"><span class="dot">●</span><div><div id="sequence-name">No active sequence</div><div id="sequence-size" class="small muted">1080 × 1920 preview</div></div></div>
+<div class="tabs"><button id="tab-platform" class="tab selected">Social</button><button id="tab-composition" class="tab">Compose</button><button id="tab-framing" class="tab">Formats</button><button id="tab-custom" class="tab">Grid</button></div>
+<div class="preview"><img id="preview" alt="Guide geometry preview"></div>
+<div id="mode-platform" class="section">
+ <div class="caption">SOCIAL PLATFORM / 9:16</div>
+ <div class="row"><button class="choice selected" id="platform-instagram">IG · Reels</button><button class="choice" id="platform-facebook">FB · Reels</button></div>
+ <div class="row"><button class="choice" id="platform-tiktok">TT · TikTok</button><button class="choice" id="platform-shorts">YT · Shorts</button></div>
+ <div class="row"><button class="toggle selected" id="mask">Mask</button><button class="toggle selected" id="icons">UI markers</button></div>
+ <div class="muted small" id="preset-label">Meta Reels ad guidance; controls are illustrative.</div>
+</div>
+<div id="mode-composition" class="section hidden">
+ <div class="caption">COMPOSITION</div>
+ <div class="row"><button class="choice selected" id="comp-thirds">Thirds</button><button class="choice" id="comp-center">Center</button></div>
+ <div class="row"><button class="choice" id="comp-golden">Golden ratio</button><button class="choice" id="comp-spiral">Golden spiral</button></div>
+ <div class="row"><button class="choice" id="comp-triangle">Triangle</button><button class="choice" id="comp-diagonal">Diagonals</button></div>
+ <button class="toggle" id="mirror">Mirror</button>
+</div>
+<div id="mode-framing" class="section hidden">
+ <div class="caption">CENTERED CROP FRAMES</div>
+ <div class="row"><button class="choice selected" id="ratio-0">9:16</button><button class="choice selected" id="ratio-1">16:9</button><button class="choice selected" id="ratio-2">1:1</button></div>
+ <div class="row"><button class="choice" id="ratio-3">4:5</button><button class="choice" id="ratio-4">3:4</button><button class="choice" id="ratio-5">4:3</button></div>
+ <div class="row"><button class="choice" id="ratio-6">2:3</button><button class="choice" id="ratio-7">3:2</button><button class="choice" id="ratio-8">5:4</button></div>
+ <div class="row"><button class="choice" id="ratio-9">21:9</button><button class="choice" id="ratio-10">2.39:1</button><button class="choice" id="select-all">All</button></div>
+ <div id="ratio-legend" class="muted small">Each selected frame has its own color.</div>
+</div>
+<div id="mode-custom" class="section hidden">
+ <div class="caption">CUSTOM GRID</div>
+ <div class="row fields"><div><label for="rows">Rows</label><input id="rows" type="number" min="1" max="20" value="3"></div><div><label for="cols">Columns</label><input id="cols" type="number" min="1" max="20" value="3"></div></div>
+ <div class="row fields"><div><label for="margin">Margin %</label><input id="margin" type="number" value="6"></div><div><label for="gutter">Gutter %</label><input id="gutter" type="number" value="1"></div></div>
+ <button id="grid-reset">Reset grid</button>
+</div>
+<div class="section style"><div class="caption">RYSA COLOR SYSTEM</div><div class="row swatches"><button id="color-gold" class="swatch gold selected" title="Gold">Au</button><button id="color-cyan" class="swatch cyan" title="Cyan">Cy</button><button id="color-white" class="swatch white" title="White">Wh</button><button id="color-rose" class="swatch rose" title="Rose">Rs</button><button id="color-green" class="swatch green" title="Green">Gn</button></div>
+ <div class="row fields"><div><label for="opacity">Opacity %</label><input id="opacity" type="number" min="0" max="100" value="90"></div><div><label for="lineWidth">Line width</label><input id="lineWidth" type="number" min="1" max="12" value="3"></div></div></div>
+<div class="actions"><button class="primary" id="apply">Apply to empty top track</button><div class="row"><button id="hide">Hide / export safe</button><button id="show">Show</button></div><div class="row"><button id="remove">Remove RYSA</button><button id="save">Save TGA</button></div></div>
+<div id="status" class="status" role="status">Open a sequence and click refresh. Guides are real timeline media: hide them before export.</div>
+<div class="footer">RYSA FRAME STUDIOS · DEV 0.2.0</div>
+<script src="panel.js"></script>
+</body></html>

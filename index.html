@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Offline safe-zone generator for vertical video editing. Preview and export transparent overlays and Premiere guide presets.">
+<title>RYSA GUIDE PRO · Vertical video safe zones</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><span class="mark" aria-hidden="true">R<span>.</span></span><div><strong>RYSA GUIDE <b>PRO</b></strong><small>VERTICAL VIDEO TOOLKIT</small></div></div>
+ <div class="tag"><span></span> LOCAL • OFFLINE</div>
+</header>
+<main>
+ <div class="intro"><div><p class="eyebrow">WORKSPACE / SAFE ZONES</p><h1>Frame it.<br><em>Keep it visible.</em></h1><p>Protect captions, faces and graphics from platform interface overlays. Export reusable guides for your editing timeline.</p></div><div class="version">V0.1 · OPEN SOURCE</div></div>
+ <div class="workspace">
+ <section class="controls card" aria-labelledby="config-title">
+  <h2 id="config-title"><span>01</span> Configure</h2>
+  <label for="preset">Platform / placement</label>
+  <select id="preset"><option value="reels">Instagram Reels · ads</option><option value="shorts">YouTube Shorts · approximate</option><option value="tiktok">TikTok · approximate</option><option value="custom">Custom margins</option></select>
+  <p id="preset-note" class="note"></p>
+  <label for="resolution">Canvas resolution</label>
+  <select id="resolution"><option value="1080x1920">1080 × 1920 · Full HD</option><option value="2160x3840">2160 × 3840 · 4K</option><option value="custom">Custom</option></select>
+  <div id="dimensions" class="pair" hidden><label>Width (px)<input id="width" type="number" min="32" max="4096" value="1080"></label><label>Height (px)<input id="height" type="number" min="32" max="4096" value="1920"></label></div>
+  <div class="section-title"><label>Margins (%)</label><button id="reset" class="link-button" type="button">Reset preset</button></div>
+  <div class="margin-grid">
+   <label>Top<input id="top" type="number" min="0" max="99.9" step="0.1"></label>
+   <label>Bottom<input id="bottom" type="number" min="0" max="99.9" step="0.1"></label>
+   <label>Left<input id="left" type="number" min="0" max="99.9" step="0.1"></label>
+   <label>Right<input id="right" type="number" min="0" max="99.9" step="0.1"></label>
+  </div>
+  <div class="style-row"><label for="color">Guide color <input id="color" type="color" value="#2ed9ff"></label><label for="opacity">Red mask <input id="opacity" type="range" min="0" max="75" value="25"><span id="opacity-num">25%</span></label></div>
+  <label class="check"><input id="shade" type="checkbox" checked> Shade unsafe areas</label>
+  <div id="error" role="alert" hidden></div>
+  <hr>
+  <h2><span>03</span> Export</h2>
+  <button class="primary" id="export-png">↓ Download transparent PNG</button>
+  <button class="secondary" id="export-svg">↓ Download SVG</button>
+  <button class="secondary" id="export-guides">↓ Download Premiere .guides <small>experimental</small></button>
+  <p class="note">PNG overlays: place on the upper video track; hide the layer before export. Premiere guide file compatibility needs an in-app check.</p>
+ </section>
+ <section class="preview card" aria-labelledby="preview-title">
+  <div class="preview-h"><h2 id="preview-title"><span>02</span> Live preview</h2><span id="badge">9:16</span></div>
+  <div class="stage"><div id="phone" class="phone"><div id="sample" class="sample"><span>RYSA FRAME</span><strong>YOUR STORY<br>STARTS HERE.</strong><small>Keep text inside the outline</small></div><img id="reference" alt="Local reference image" hidden><canvas id="overlay" aria-label="Safe-zone overlay"></canvas></div></div>
+  <div class="legend"><span><i class="safe"></i> Safe area</span><span><i class="unsafe"></i> Avoid for key content</span></div>
+  <div class="frame-buttons"><label class="file-button">＋ Test an image<input id="image-upload" type="file" accept="image/*"></label><button type="button" id="clear-image" class="link-button" disabled>Remove image</button></div>
+  <div class="metrics"><div><small>SAFE SIZE</small><strong id="safe-size">—</strong></div><div><small>FRAME COVERAGE</small><strong id="coverage">—</strong></div><div><small>SAFE BOUNDS</small><strong id="bounds">—</strong></div></div>
+  <p class="note" id="status" role="status">Preview only. Your image stays on this device.</p>
+ </section>
+ </div>
+ <details class="card help" open><summary>How to use in Premiere Pro or DaVinci Resolve</summary>
+ <ol><li>Choose your placement and resolution, adjust margins, then export the PNG.</li><li>Import the PNG into your editor, place it above the footage and extend it across your edit.</li><li>Keep important titles and faces within the outline. Disable the guide track before rendering.</li></ol>
+ <p>Premiere alternative: in Program Monitor choose <b>View → Guide Templates → Manage Guides → Import</b>, then select the .guides template and enable guides. This file uses the prior RYSA template structure; import behavior must be confirmed in your installed version.</p>
+ <p>For ads and organic posts, platform layouts can vary with device, caption length, placement and updates. Reels ads use <a href="https://business-auth.facebook.com/business/ads-guide/update/video/instagram-reels/outcome-engagement/instagram" target="_blank" rel="noopener">Meta's published margin guidance</a>. Shorts and TikTok values are editable starting points, not official guarantees. Verify on an actual phone.</p>
+ </details>
+</main>
+<footer>RYSA GUIDE PRO · Independent toolkit · No analytics, accounts or uploads.</footer>
+<script src="guide-core.js"></script><script src="app.js"></script>
+</body></html>
